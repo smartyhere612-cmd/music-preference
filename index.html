@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Music Preference Analysis — Discover your musical personality with AI-powered insights.">
+  <title>Music Preference Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </span>
+        <span class="logo-text">Music Preference <strong>Analysis</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="#insights" class="nav-link">Insights</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li class="nav-login-mobile"><button class="btn btn-gradient btn-full" id="loginBtnMobile">Login</button></li>
+      </ul>
+
+      <button class="btn btn-login" id="loginBtn">Login</button>
+    </nav>
+  </header>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal glass-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-header">
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your music analytics dashboard</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+        <div class="form-error" id="loginError" role="alert"></div>
+        <button type="submit" class="btn btn-gradient btn-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Welcome Banner (shown after login) -->
+  <div class="welcome-banner" id="welcomeBanner">
+    <span class="welcome-text" id="welcomeText"></span>
+    <button class="welcome-close" id="welcomeClose" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="hero-badge">AI-Powered Music Intelligence</span>
+          <h1 class="hero-title">Discover Your <span class="gradient-text">Musical Personality</span></h1>
+          <p class="hero-subtitle">Analyze your listening habits, favorite genres, moods, and artists through AI-powered music preference analysis.</p>
+          <div class="hero-cta">
+            <a href="#dashboard" class="btn btn-gradient btn-lg">Start Analysis</a>
+            <a href="#dashboard" class="btn btn-outline btn-lg">Explore Dashboard</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="stat-number">2.4M+</span>
+              <span class="stat-label">Songs Analyzed</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-number">180K+</span>
+              <span class="stat-label">Active Users</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-number">98%</span>
+              <span class="stat-label">Accuracy Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="dashboard-mockup glass-card">
+            <div class="mockup-header">
+              <div class="mockup-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mockup-title">Live Analytics</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-chart-row">
+                <div class="mockup-chart-card">
+                  <h4>Genre Distribution</h4>
+                  <canvas id="heroDonutChart" width="140" height="140"></canvas>
+                </div>
+                <div class="mockup-chart-card">
+                  <h4>Mood Graph</h4>
+                  <canvas id="heroMoodChart" width="180" height="100"></canvas>
+                </div>
+              </div>
+              <div class="mockup-chart-card mockup-full">
+                <h4>Listening Activity</h4>
+                <canvas id="heroActivityChart" width="320" height="80"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Music Notes -->
+          <div class="music-notes" aria-hidden="true">
+            <span class="note note-1">&#9835;</span>
+            <span class="note note-2">&#9833;</span>
+            <span class="note note-3">&#9834;</span>
+            <span class="note note-4">&#9835;</span>
+            <span class="note note-5">&#9833;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top 7 Genres Section -->
+    <section class="section genres-section" id="genres">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Genre Intelligence</span>
+          <h2 class="section-title">Top <span class="gradient-text">7 Music Genres</span></h2>
+          <p class="section-subtitle">Explore the world's most popular music genres and discover where your taste fits in.</p>
+        </div>
+
+        <div class="genres-grid">
+          <article class="genre-card glass-card" data-genre="pop">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="url(#grad1)" stroke-width="3"/><path d="M24 20v24l20-12-20-12z" fill="url(#grad1)"/><defs><linearGradient id="grad1" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>Pop</h3>
+              <span class="genre-popularity">32%</span>
+              <p>Catchy melodies and mainstream appeal dominate global charts with infectious hooks.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 32%"></div></div>
+          </article>
+
+          <article class="genre-card glass-card" data-genre="rock">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M12 48 L20 16 L32 40 L44 12 L52 48 Z" stroke="url(#grad2)" stroke-width="3" fill="none"/><circle cx="32" cy="32" r="4" fill="url(#grad2)"/><defs><linearGradient id="grad2" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>Rock</h3>
+              <span class="genre-popularity">24%</span>
+              <p>Electric guitars and powerful rhythms that have shaped generations of music culture.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 24%"></div></div>
+          </article>
+
+          <article class="genre-card glass-card" data-genre="hiphop">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><rect x="14" y="20" width="36" height="28" rx="4" stroke="url(#grad3)" stroke-width="3"/><circle cx="32" cy="34" r="8" stroke="url(#grad3)" stroke-width="2"/><line x1="32" y1="26" x2="32" y2="42" stroke="url(#grad3)" stroke-width="2"/><defs><linearGradient id="grad3" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>Hip Hop</h3>
+              <span class="genre-popularity">21%</span>
+              <p>Lyric-driven beats and cultural storytelling that continues to redefine modern music.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 21%"></div></div>
+          </article>
+
+          <article class="genre-card glass-card" data-genre="edm">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M8 40 Q16 20 24 40 T40 40 T56 40" stroke="url(#grad4)" stroke-width="3" fill="none"/><circle cx="16" cy="28" r="3" fill="#EC4899"/><circle cx="48" cy="28" r="3" fill="#7C3AED"/><defs><linearGradient id="grad4" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>Electronic Dance Music</h3>
+              <span class="genre-popularity">18%</span>
+              <p>Pulsing synths and festival-ready drops that energize dance floors worldwide.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 18%"></div></div>
+          </article>
+
+          <article class="genre-card glass-card" data-genre="rnb">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M32 12 C20 12 12 22 12 32 C12 42 20 52 32 52 C44 52 52 42 52 32" stroke="url(#grad5)" stroke-width="3" fill="none"/><path d="M28 28 C28 28 32 36 36 28" stroke="url(#grad5)" stroke-width="2" fill="none"/><defs><linearGradient id="grad5" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>R&amp;B</h3>
+              <span class="genre-popularity">15%</span>
+              <p>Smooth vocals and soulful grooves blending rhythm with emotional depth.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 15%"></div></div>
+          </article>
+
+          <article class="genre-card glass-card" data-genre="classical">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M20 48 L20 20 L44 16 L44 44" stroke="url(#grad6)" stroke-width="3" fill="none"/><line x1="24" y1="36" x2="40" y2="32" stroke="url(#grad6)" stroke-width="2"/><line x1="24" y1="28" x2="40" y2="24" stroke="url(#grad6)" stroke-width="2"/><defs><linearGradient id="grad6" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>Classical</h3>
+              <span class="genre-popularity">12%</span>
+              <p>Timeless orchestral compositions that inspire focus, calm, and artistic appreciation.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 12%"></div></div>
+          </article>
+
+          <article class="genre-card glass-card" data-genre="kpop">
+            <div class="genre-icon">
+              <svg viewBox="0 0 64 64" fill="none"><polygon points="32,10 38,28 56,28 42,40 48,58 32,46 16,58 22,40 8,28 26,28" stroke="url(#grad7)" stroke-width="2" fill="none"/><defs><linearGradient id="grad7" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <div class="genre-info">
+              <h3>K-Pop</h3>
+              <span class="genre-popularity">14%</span>
+              <p>High-energy performances and polished production driving a global cultural phenomenon.</p>
+            </div>
+            <div class="genre-bar"><div class="genre-bar-fill" style="width: 14%"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Platform Features</span>
+          <h2 class="section-title">Powerful <span class="gradient-text">Music Intelligence</span></h2>
+          <p class="section-subtitle">Cutting-edge tools to decode your unique musical DNA and listening patterns.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 4L6 14v20l18 10 18-10V14L24 4z"/><path d="M24 24v20M6 14l18 10 18-10"/></svg>
+            </div>
+            <h3>AI Music Analysis</h3>
+            <p>Our neural engine processes millions of data points to map your complete musical fingerprint with precision.</p>
+            <a href="#dashboard" class="feature-link">Learn more &rarr;</a>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="18"/><path d="M16 28c2 4 6 6 8 6s6-2 8-6"/><circle cx="18" cy="20" r="2" fill="currentColor"/><circle cx="30" cy="20" r="2" fill="currentColor"/></svg>
+            </div>
+            <h3>Mood Detection</h3>
+            <p>Real-time emotional analysis tracks how your music choices reflect your daily moods and energy levels.</p>
+            <a href="#insights" class="feature-link">Learn more &rarr;</a>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 36V16l16-8 16 8v20"/><path d="M8 36l16 8 16-8"/><line x1="24" y1="8" x2="24" y2="44"/></svg>
+            </div>
+            <h3>Genre Prediction</h3>
+            <p>Predictive algorithms forecast emerging genre trends and recommend new sounds tailored to your taste profile.</p>
+            <a href="#genres" class="feature-link">Learn more &rarr;</a>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 36 16 24 26 30 36 14 42 20"/><line x1="6" y1="42" x2="42" y2="42"/></svg>
+            </div>
+            <h3>Listening Behavior Insights</h3>
+            <p>Deep behavioral analytics reveal when, how, and why you listen — unlocking patterns you never knew existed.</p>
+            <a href="#dashboard" class="feature-link">Learn more &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="section dashboard-section" id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Your Analytics</span>
+          <h2 class="section-title">Music <span class="gradient-text">Dashboard</span></h2>
+          <p class="section-subtitle">Your personalized Spotify Wrapped-style analytics hub. Login to unlock full access.</p>
+        </div>
+
+        <div class="dashboard-lock" id="dashboardLock">
+          <div class="lock-content glass-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="48" height="48"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <h3>Dashboard Locked</h3>
+            <p>Please login to view your personalized music analytics dashboard.</p>
+            <button class="btn btn-gradient" id="dashboardLoginBtn">Login to Unlock</button>
+          </div>
+        </div>
+
+        <div class="dashboard-content" id="dashboardContent">
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon kpi-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" data-target="4827">0</span>
+                <span class="kpi-label">Total Songs Analyzed</span>
+              </div>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon kpi-pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value kpi-text">Pop</span>
+                <span class="kpi-label">Favorite Genre</span>
+              </div>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon kpi-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" data-target="1247">0</span>
+                <span class="kpi-suffix">hrs</span>
+                <span class="kpi-label">Listening Hours</span>
+              </div>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon kpi-pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value kpi-text">The Weeknd</span>
+                <span class="kpi-label">Top Artist</span>
+              </div>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon kpi-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value" data-target="87">0</span>
+                <span class="kpi-suffix">/100</span>
+                <span class="kpi-label">Mood Score</span>
+              </div>
+            </div>
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon kpi-pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="kpi-data">
+                <span class="kpi-value kpi-text">Explorer</span>
+                <span class="kpi-label">Music Personality</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="charts-grid">
+            <div class="chart-card glass-card">
+              <div class="chart-header">
+                <h3>Genre Distribution</h3>
+                <span class="chart-badge">This Year</span>
+              </div>
+              <div class="chart-body chart-pie">
+                <canvas id="genrePieChart" width="280" height="280"></canvas>
+                <div class="pie-legend" id="pieLegend"></div>
+              </div>
+            </div>
+
+            <div class="chart-card glass-card">
+              <div class="chart-header">
+                <h3>Weekly Listening</h3>
+                <span class="chart-badge">Hours</span>
+              </div>
+              <div class="chart-body">
+                <canvas id="weeklyBarChart" width="400" height="220"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card glass-card">
+              <div class="chart-header">
+                <h3>Mood Trend</h3>
+                <span class="chart-badge">30 Days</span>
+              </div>
+              <div class="chart-body">
+                <canvas id="moodLineChart" width="400" height="220"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card glass-card">
+              <div class="chart-header">
+                <h3>Top Artists Ranking</h3>
+                <span class="chart-badge">Plays</span>
+              </div>
+              <div class="chart-body">
+                <div class="artist-ranking" id="artistRanking"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="section insights-section" id="insights">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Personality Types</span>
+          <h2 class="section-title">Music <span class="gradient-text">Insights</span></h2>
+          <p class="section-subtitle">Discover which music personality category best matches your unique listening style.</p>
+        </div>
+
+        <div class="insights-grid">
+          <article class="insight-card glass-card">
+            <div class="insight-icon">&#128506;</div>
+            <h3>Explorer</h3>
+            <p>You crave new sounds and constantly venture beyond your comfort zone to discover hidden gems.</p>
+            <div class="match-bar">
+              <div class="match-fill" style="width: 92%"></div>
+            </div>
+            <span class="match-percent">92% Match</span>
+          </article>
+
+          <article class="insight-card glass-card">
+            <div class="insight-icon">&#128293;</div>
+            <h3>Trend Setter</h3>
+            <p>You're always ahead of the curve, listening to viral hits before they top the global charts.</p>
+            <div class="match-bar">
+              <div class="match-fill" style="width: 78%"></div>
+            </div>
+            <span class="match-percent">78% Match</span>
+          </article>
+
+          <article class="insight-card glass-card">
+            <div class="insight-icon">&#128150;</div>
+            <h3>Emotional Listener</h3>
+            <p>Music is your emotional language — you connect deeply with lyrics and melodies that move your soul.</p>
+            <div class="match-bar">
+              <div class="match-fill" style="width: 85%"></div>
+            </div>
+            <span class="match-percent">85% Match</span>
+          </article>
+
+          <article class="insight-card glass-card">
+            <div class="insight-icon">&#127881;</div>
+            <h3>Party Lover</h3>
+            <p>High-energy beats and dance anthems fuel your social life — the playlist never stops at your gatherings.</p>
+            <div class="match-bar">
+              <div class="match-fill" style="width: 71%"></div>
+            </div>
+            <span class="match-percent">71% Match</span>
+          </article>
+
+          <article class="insight-card glass-card">
+            <div class="insight-icon">&#127919;</div>
+            <h3>Focus Master</h3>
+            <p>Ambient and instrumental tracks are your secret weapon for deep work, study, and concentration.</p>
+            <div class="match-bar">
+              <div class="match-fill" style="width: 64%"></div>
+            </div>
+            <span class="match-percent">64% Match</span>
+          </article>
+
+          <article class="insight-card glass-card">
+            <div class="insight-icon">&#127928;</div>
+            <h3>Classic Soul</h3>
+            <p>Timeless classics and vintage vinyl vibes speak to your appreciation for music's golden eras.</p>
+            <div class="match-bar">
+              <div class="match-fill" style="width: 58%"></div>
+            </div>
+            <span class="match-percent">58% Match</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">User Reviews</span>
+          <h2 class="section-title">What Our <span class="gradient-text">Users Say</span></h2>
+          <p class="section-subtitle">Thousands of music lovers trust our platform to understand their unique sound.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card glass-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">"This platform completely changed how I understand my music taste. The AI analysis revealed genres I never knew I loved. It's like Spotify Wrapped, but every single day."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">SM</div>
+              <div class="author-info">
+                <strong>Sarah Mitchell</strong>
+                <span>Music Producer, Los Angeles</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">"The mood detection feature is incredibly accurate. I use it daily to curate playlists that match my energy. The dashboard design is absolutely stunning — premium quality."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">DK</div>
+              <div class="author-info">
+                <strong>David Kim</strong>
+                <span>Software Engineer, Seoul</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">"As a DJ, understanding audience preferences is everything. This tool gives me insights I couldn't get anywhere else. The genre prediction alone is worth it."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">ER</div>
+              <div class="author-info">
+                <strong>Elena Rodriguez</strong>
+                <span>DJ &amp; Curator, Barcelona</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <span class="section-badge">About Us</span>
+            <h2 class="section-title">Redefining <span class="gradient-text">Music Discovery</span></h2>
+            <p>Music Preference Analysis is an academic frontend project designed to showcase how modern web technologies can deliver premium analytics experiences without complex backends.</p>
+            <p>Our mission is to help music lovers understand their unique sonic identity through beautiful data visualization, AI-powered insights, and intuitive design — inspired by the best of Spotify Wrapped, Netflix Analytics, and Apple Music Insights.</p>
+            <div class="about-features">
+              <div class="about-feature">
+                <span class="about-check">&#10003;</span>
+                <span>100% Frontend — No backend required</span>
+              </div>
+              <div class="about-feature">
+                <span class="about-check">&#10003;</span>
+                <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+              </div>
+              <div class="about-feature">
+                <span class="about-check">&#10003;</span>
+                <span>Fully responsive &amp; mobile-first design</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual glass-card">
+            <div class="about-stat-grid">
+              <div class="about-stat">
+                <span class="about-stat-num">7</span>
+                <span class="about-stat-label">Genres Tracked</span>
+              </div>
+              <div class="about-stat">
+                <span class="about-stat-num">6</span>
+                <span class="about-stat-label">Personality Types</span>
+              </div>
+              <div class="about-stat">
+                <span class="about-stat-num">4</span>
+                <span class="about-stat-label">Chart Types</span>
+              </div>
+              <div class="about-stat">
+                <span class="about-stat-num">3</span>
+                <span class="about-stat-label">Core Features</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="footer-logo">
+            <span class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </span>
+            Music Preference Analysis
+          </a>
+          <p>Discover your musical personality with AI-powered analytics and beautiful data visualization.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" aria-label="Spotify" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#genres">Top Genres</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#dashboard">Analytics</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              contact@musicprefanalysis.com
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +1 (555) 123-4567
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              San Francisco, CA
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Music Preference Analysis. All rights reserved. Academic Project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
